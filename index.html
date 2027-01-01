@@ -31,9 +31,20 @@ dialog{background:var(--card);color:var(--ink);border:0;border-radius:16px;width
 #detail .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}#detail h2{margin:14px 0 4px}
 dl{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px 14px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600}
 #detail input{width:100%;margin-bottom:8px}#detail .f{margin-top:12px}
+header{padding-bottom:28px}
+#cari{display:grid;grid-template-columns:240px 1fr;gap:20px;margin-top:20px;align-items:start}
+aside>*{width:100%;margin-bottom:12px}aside label{display:block;font-weight:600}aside label input,aside label select{width:100%;font-weight:400}
+.map{display:grid;place-items:center;height:110px;border-radius:10px;font-weight:800;text-decoration:none;color:#101c3d;background:linear-gradient(35deg,transparent 46%,#ffd966 46% 54%,transparent 54%),linear-gradient(-50deg,transparent 60%,#fff 60% 68%,transparent 68%),#dce9f5}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}#count{margin:0;font-size:1.25rem;font-weight:800}
+#list{grid-template-columns:1fr}.i{display:grid;grid-template-columns:210px 1fr 180px}.ph{height:auto;min-height:170px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.tag{z-index:2}
+.pr{padding:14px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-align:right}.pr strong{font-size:1.3rem;color:var(--go)}
+@media(max-width:760px){#cari,.i{grid-template-columns:1fr}.pr{border-left:0;border-top:1px solid var(--line)}}
 </style></head><body><header><div class="w"><nav><b><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#ffb81c"/><path d="M8 20 20 9l12 11h-3v11H11V20z" fill="#0c1f55"/><path d="M17 31v-7a3 3 0 0 1 6 0v7z" fill="#ffb81c"/></svg><span>Stay<i>SP</i></span></b><span><button id="who">Log masuk</button></span></nav>
 <h1>Cari homestay di Sungai Petani</h1><p>Penginapan dari Tikam Batu hingga Yan, terus berhubung dengan owner.</p></div></header><main class="w">
-<section id="cari"><div class="f s"><input id="q" placeholder="Nama homestay" aria-label="Cari nama"><select id="a" aria-label="Kawasan"></select><select id="k" aria-label="Kemudahan"><option value="">Semua homestay</option><option value="1">Ada kolam renang</option></select></div><div id="count" aria-live="polite"></div><div id="list"></div></section>
+<section id="cari"><aside><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/homestay+Sungai+Petani">Lihat peta</a>
+<input id="q" placeholder="Cari nama homestay" aria-label="Cari nama"><label>Harga minimum (RM)<input id="min" type="number" min="0"></label><label>Harga maksimum (RM)<input id="max" type="number" min="0"></label>
+<label>Kawasan<select id="a"></select></label><label>Kemudahan<select id="k"><option value="">Semua homestay</option><option value="1">Ada kolam renang</option></select></label></aside>
+<div><div class="bar"><div id="count" aria-live="polite"></div><select id="sort" aria-label="Susun"><option value="">Susun ikut kawasan</option><option value="n">Nama A-Z</option><option value="p">Harga terendah</option></select></div><div id="list"></div></div></section>
 <section id="detail" hidden></section><section id="owner" hidden><h2 id="on"></h2><select id="o" hidden></select><div id="dash"></div></section>
 <footer>Versi demo: tempahan disimpan pada peranti ini sahaja. Ilustrasi bukan gambar sebenar homestay.</footer>
 <dialog id="l"><h2>Log masuk</h2><div class="f"><button id="rg" class="p">Tetamu</button><button id="ro">Owner</button></div><div id="fg"><label>Nama<input id="gn"></label><label>No. telefon<input id="gt" type="tel"></label></div><div id="fo" hidden><label>Homestay<select id="lh" style="width:100%"></select></label><label>PIN demo (1234)<input id="pin" inputmode="numeric" autocomplete="off"></label></div><p id="le" role="alert"></p><button class="p" id="go">Log masuk</button> <button id="lx">Tutup</button></dialog>
@@ -41,7 +52,8 @@ dl{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px 14px;margin:
 <label>Nama<input id="bn"></label><label>No. telefon<input id="bt" type="tel"></label>
 <label>Daftar masuk<input id="bi" type="date"></label><label>Daftar keluar<input id="bo" type="date"></label>
 <p id="err" role="alert"></p><button class="p" id="send">Hantar permintaan</button> <button id="x">Tutup</button></dialog>
-</main><script>
+</main><script src="data.js"></script>
+<script>
 const raw={"Sungai Petani":"MH Casa Damai|0175870063;Amaya Pool Homestay|0194761477;Lily Villa|0194773179;Abg Long Fadhil Homestay|0135122991;D'Puteri Homestay|0194602836;Qisya Homestay BPJ|01110752301;Homestay Bandar Puteri Jaya|01159595404;Homestay Zara Saffiya|0135032780;CMN Hotel & Homestay|0105689778;Fatihah Homestay;HomeStay Sungai Petani Kedah;Nuh Homestay;Rimbunan Desa;Olive Homestay SP Saujana",
 "Tikam Batu & Kuala Muda":"D' Simpang Homestay;Homestay Dataran Tikam Batu;The Bangau Cottage;Homestay Teluk Bayu;Bendang Homestay;Homestay 614titikota;STAY KARTOON Pantai Merdeka|01115263957;Dyan Chalet Pantai Merdeka|0192154482",
 "Bedong & Merbok":"EA Homestay Lembah Bujang|0134222525;Dayang Homestay|0174561593;Rumah Kayu Homestay|0184644189;De Hampar Homestay|0165674145;D'Merbok Homestay|01152340000;DZe Homestay|0124348279",
@@ -58,17 +70,20 @@ $("a").add(new Option("Semua kawasan",""));Object.keys(raw).forEach(k=>$("a").ad
 H.forEach(h=>$("o").add(new Option(h.n)));
 let cur;
 const pool=/Casa Damai|Amaya|Lily|Rimbunan|Bangau|El Manzil|Malinja|KARTOON/;
-function render(){const q=$("q").value.toLowerCase(),a=$("a").value,k=$("k").value;$("list").replaceChildren();
-const R=H.filter(h=>(!a||h.k===a)&&(!k||pool.test(h.n))&&h.n.toLowerCase().includes(q));
-$("count").textContent=R.length+" homestay dijumpai";
-R.forEach(h=>{const d=el("article","","i"),p=el("div","","ph"),c=el("div","","c"),b=el("button","Tempah sekarang","p");
-p.style.setProperty("--h",[222,190,160,260,340][Object.keys(raw).indexOf(h.k)]);if(pool.test(h.n))p.append(el("span","Kolam renang","tag"));
-b.onclick=()=>book(h);
-c.append(title(h),el("p",h.k),b,h.t?link("WhatsApp owner",wa(h.t,"Salam, saya berminat dengan "+h.n)):link("Lihat di Google Maps","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(h.n+" Kedah")));d.append(p,c);$("list").append(d)});
-if(!R.length)$("list").append(el("p","Tiada padanan. Cuba nama atau kawasan lain."))}
+const price=h=>{const m=((INFO[slug(h.n)]||{}).harga||"").replace(/,/g,"").match(/\d+/);return m?+m[0]:null};
+for(let i=H.length-1;i>=0;i--){const x=INFO[slug(H[i].n)];if(x&&x.sorok)H.splice(i,1);else if(x&&x.tel)H[i].t="0"+x.tel.replace(/\D/g,"").replace(/^6?0/,"")}
+function render(){const q=$("q").value.toLowerCase(),a=$("a").value,k=$("k").value,lo=+$("min").value,hi=+$("max").value,o=$("sort").value;$("list").replaceChildren();
+const R=H.filter(h=>{const p=price(h);return(!a||h.k===a)&&(!k||pool.test(h.n))&&h.n.toLowerCase().includes(q)&&(p===null||(p>=lo&&(!hi||p<=hi)))});
+if(o==="n")R.sort((x,y)=>x.n.localeCompare(y.n));if(o==="p")R.sort((x,y)=>(price(x)??1e9)-(price(y)??1e9));
+$("count").textContent="Sungai Petani: "+R.length+" homestay";
+R.forEach(h=>{const x=INFO[slug(h.n)]||{},d=el("article","","i"),p=el("div","","ph"),c=el("div","","c"),r=el("div","","pr"),b=el("button","Tempah sekarang","p");
+p.style.setProperty("--h",[222,190,160,260,340][Object.keys(raw).indexOf(h.k)]);if(x.gambar){const m=el("img");m.src=x.gambar;m.alt=h.n;p.append(m)}if(pool.test(h.n))p.append(el("span","Kolam renang","tag"));
+b.onclick=()=>book(h);c.append(title(h),el("p",h.k+(x.kemudahan?" · "+x.kemudahan:"")),h.t?link("WhatsApp owner",wa(h.t,"Salam, saya berminat dengan "+h.n)):link("Lihat di Google Maps","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(h.n+" Kedah")));
+r.append(el("strong",x.harga||"Tanya harga"),b);d.append(p,c,r);$("list").append(d)});
+if(!R.length)$("list").append(el("p","Tiada padanan. Cuba ubah penapis."))}
 /* ISI MAKLUMAT DI SINI selepas disahkan oleh owner. Contoh:
 "d-anggun-homestay":{harga:"RM... semalam",bilik:"3",air:"2",muat:"8 orang",masuk:"3.00 petang",keluar:"12.00 tengah hari",deposit:"RM...",kemudahan:"Wifi, aircond",peraturan:"Dilarang merokok",alamat:"...",fb:"https://...",ig:"https://...",tiktok:"https://...",threads:"https://..."}, */
-const INFO={};
+const INFO=window.DATA||{};
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const url=h=>location.href.split("#")[0]+"#"+slug(h.n);
 function title(h){const t=el("h2"),a=el("a",h.n);a.href="#"+slug(h.n);t.append(a);return t}
@@ -92,7 +107,7 @@ L.forEach(b=>D.append(el("p",b.n+", "+b.t+": "+b.i+" hingga "+b.o,"i")));D.appen
 $("send").onclick=()=>{const b={h:cur.n,n:$("bn").value.trim(),t:$("bt").value.trim(),i:$("bi").value,o:$("bo").value};
 if(!b.n||!b.t||!b.i||!b.o||b.o<=b.i){$("err").textContent="Isi semua ruang. Tarikh keluar mesti selepas tarikh masuk.";return}
 S.b.push(b);save();$("err").textContent="Permintaan disimpan (demo). Ia belum sampai kepada owner."};
-$("x").onclick=()=>$("d").close();$("q").oninput=$("a").onchange=$("k").onchange=render;$("o").onchange=dash;
+$("x").onclick=()=>$("d").close();["q","a","k","min","max","sort"].forEach(i=>$(i).oninput=render);$("o").onchange=dash;
 H.forEach(h=>$("lh").add(new Option(h.n)));
 let own=false;
 const role=o=>{own=o;$("fo").hidden=!o;$("fg").hidden=o;$("ro").className=o?"p":"";$("rg").className=o?"":"p";$("le").textContent=""};
